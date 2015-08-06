@@ -1,5 +1,6 @@
 # 新規インスタンスに対しオブジェクトIDを変更
 ```.js
+// モジュール的
 var RememberObjectId = (function() {
   var objectId = 0;
   return function() {
@@ -12,6 +13,7 @@ var RememberObjectId = (function() {
   };
 }());
 
+// 特権的
 var RememberObjectId = (function() {
   var objectId = 0;
   NewRememberObjectId = function() {
