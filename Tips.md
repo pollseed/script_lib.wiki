@@ -16,10 +16,10 @@ var RememberObjectId = (function() {
   var objectId = 0;
   NewRememberObjectId = function() {
     objectId += 1;
-  }
+  };
   NewRememberObjectId.prototype.getObjectId = function() {
     return objectId;
-  }
+  };
   return NewRememberObjectId;
 }());
 ```
