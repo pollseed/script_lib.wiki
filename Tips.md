@@ -10,5 +10,5 @@ var RememberObjectId = (function() {
       return objectId;
     }
   };
-}()};
+}());
 ```
