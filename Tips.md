@@ -28,7 +28,7 @@ var RememberObjectId = (function() {
 
 # createパターン
 対応していないブラウザがあるが、そんなブラウザ使うのはやめたほうがいいと思う  
-※具体的にはIE8以前、Firefox4以前、Safari4以前、Chrome4以前
+※具体的にはIE8以前、Firefox4以前、Safari4以前、Chrome4以前  →  セキュリティ的にも問題あるので、ユーザに勧告するべき
 ```.js
 var human = {
   type: "animal",
