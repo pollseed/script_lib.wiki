@@ -27,7 +27,8 @@ var RememberObjectId = (function() {
 ```
 
 # createパターン
-対応していないブラウザがあるが、そんなブラウザ使うのはやめたほうがいいと思う
+対応していないブラウザがあるが、そんなブラウザ使うのはやめたほうがいいと思う  
+※具体的にはIE8以前、Firefox4以前、Safari4以前、Chrome4以前
 ```.js
 var human = {
   type: "animal",
@@ -42,4 +43,16 @@ var newHuman = function(name, age) {
 }
 var myHuman = newHuman('pollseed', 34);
 var friend = newHuman('Tom', 35);
+
+// 対応していない残念なブラウザ対応
+var newHuman = function(name, age) {
+  if (!name || !age) {
+    return {};
+  }
+  function human() {};
+  human.prototype.name = name;
+  human.prototype.age = age;
+  return new human;
+}
+Object.create = Object.create || newHuman;
 ```
