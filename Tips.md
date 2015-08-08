@@ -27,6 +27,7 @@ var RememberObjectId = (function() {
 ```
 
 # createパターン
+対応していないブラウザがあるが、そんなブラウザ使うのはやめたほうがいいと思う
 ```.js
 var human = {
   type: "animal",
