@@ -25,3 +25,20 @@ var RememberObjectId = (function() {
   return NewRememberObjectId;
 }());
 ```
+
+# createパターン
+```.js
+var human = {
+  type: "animal",
+  planet: "earth"
+};
+
+var newHuman = function(name, age) {
+  var _newHuman = Object.create(human);
+  _newHuman.name = name;
+  _newHuman.age = age;
+  return _newHuman;
+}
+var myHuman = newHuman('pollseed', 34);
+var friend = newHuman('Tom', 35);
+```
