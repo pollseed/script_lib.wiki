@@ -29,6 +29,15 @@ var WEEK = 7;
 var MY_PROJECT_COMPANY = "幽閉サテライッツ2";
 ```
 
+### ブール値
+```.js
+var bool_user_list, do_action, has_passwd, is_correct_user;
+function boolUserList() {}
+function doAction() {}
+function hasPasswd() {}
+function isCorrectUser() {}
+```
+
 ## private関数
 ```.js
 _protected()
