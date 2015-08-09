@@ -44,6 +44,12 @@ var newHuman = function(name, age) {
 var myHuman = newHuman('pollseed', 34);
 var friend = newHuman('Tom', 35);
 
+console.log(myHuman); // {"name": "pollseed, "age": 34, "type": "animal", "planet": "earth"}
+console.log(myHuman.__proto__); // {"type": "animal", "planet": "earth"}
+console.log(myHuman.__proto__.__proto__); // {}
+console.log(myHuman.__proto__.__proto__.__proto__); // null
+console.log(myHuman.__proto__.__proto__.__proto__.__proto__); // エラー
+
 // 対応していない残念なブラウザ対応
 var newHuman = function(name, age) {
   if (!name || !age) {
