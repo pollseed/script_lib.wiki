@@ -13,3 +13,20 @@ var hoge = (function() {
   return { fuga: "fuga" };
 })();
 ```
+
+## Ajaxにおけるクロージャメモ
+```.js
+var hoge = {
+  fuga: 'fuga',
+  piyo: function() {
+    // thisの実行ポインタがajax処理に移る前に退避させておく
+    var that = this;
+    $.ajax( {
+      success: function() {
+        console.log(that.fuga);
+      }
+    });
+  }
+};
+hoge.piyo();
+```
