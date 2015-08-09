@@ -50,6 +50,9 @@ console.log(myHuman.__proto__.__proto__); // {}
 console.log(myHuman.__proto__.__proto__.__proto__); // null
 console.log(myHuman.__proto__.__proto__.__proto__.__proto__); // エラー
 
+// プロトタイプチェーン
+{"name": "pollseed, "age": 34, __proto__: {"type": "animal", "planet": "earth", __proto__: {toString: function() {}}}}
+
 // 対応していない残念なブラウザ対応
 var newHuman = function(name, age) {
   if (!name || !age) {
