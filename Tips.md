@@ -52,7 +52,7 @@ console.log(myHuman.__proto__.__proto__.__proto__.__proto__); // エラー
 
 // プロトタイプチェーン
 {"name": "pollseed", "age": 34, __proto__: {"type": "animal", "planet": "earth", __proto__: {toString: function() {}}}}
-// prototypeの以上挙動から、__proto__の値を変えるということは、オブジェクト自身に新しく作ることにほかならない
+// prototypeの以上挙動から、prototypeと同名の変数を書き換えるということは、オブジェクト自身に新しく作ることにほかならない
 myHuman.type = "human";
 {"name": "pollseed", "age": 34, "type": "human", __proto__: {"type": "animal", "planet": "earth", __proto__: {toString: function() {}}}}
 
