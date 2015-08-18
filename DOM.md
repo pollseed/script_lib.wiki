@@ -75,3 +75,36 @@ xhr.onreadystatechange = function() {
 xhr.open("GET", "hoge.html", true);
 xhr.send("");  
 ```
+
+# 配備(作法)
+## 束ねる
+* `cat jquery.js hoge.js fuga.js piyo.js >all.js`
+
+## .htaccessファイルを追加
+### 圧縮 
+```.htaccess
+AddOutputFilterbyType DEFLATE text/html text/css text/plain text/xml
+application/javascript application/json
+```
+### ヘッダ
+```.htaccess
+ExpiresActive On
+ExpiresByType application/x-javascript "access plus 10 years"
+```
+
+## CDN
+* jsファイルをgoogle, microsoft, yahooのCDNのホスティングを利用しておく
+
+## ファイル
+* jsスクリプトタグを`</body>`直前に置いておくと、他のファイルのダウンロードが完了後に読み込まれる
+
+```.html
+<!-- ng -->
+<html><head><title>hoge</title>
+<script src="hoge1.js"></script><script src="hoge2.js"></script><script src="hoge3.js"></script><script src="hoge4.js"></script></head>
+<body>hoge</body></html>
+
+<!-- ok -->
+<html><head><title>hoge</title></head>
+<body>hoge<script src="hoge1.js"></script><script src="hoge2.js"></script><script src="hoge3.js"></script><script src="hoge4.js"></script></body></html>
+```
