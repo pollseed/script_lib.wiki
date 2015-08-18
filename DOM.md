@@ -9,8 +9,10 @@
 ```.js
 var button = document.getElementById('button');
 if (document.addEventListener) {
+  // W3C
   button.addEventListener('click', handler__, false);
 } else if (document.attachEvent) {
+  // IE
   button.attachEvent('onclick', handler__);
 } else {
   button.onclick = handler__;
