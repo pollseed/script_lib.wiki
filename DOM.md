@@ -43,3 +43,35 @@ if (typeof e.returnValue !== "undefined") {
   e.returnValue = false;
 }
 ```
+
+# XMLHttpRequest
+リモートスクリプティング
+```.js
+var xhr, i, activeXids = [ 'MSXML2.XMLHTTP.3.0', 'MSXML2.XMLHTTP', 'Microsoft.XMLHTTP' ];
+if (typeof XMLHttpRequest === "function") {
+  xhr = XMLHttpRequest();
+} else {
+  // IE6以下対応(ActiveX識別子のリストを回す)
+  for (i = 0; i < activeXids.length; i += 1) {
+    try {
+      xhr = new ActiveXObject(activeXids[i]);
+      break;
+    } catch(e) {}
+  }
+}
+
+xhr.onreadystatechange = function() {
+  if (xhr.readyState !== 4) {
+    // 完了してた
+    return false;
+  }
+  if (xhr.status !== 200) {
+    // 正常ステータス
+    return false;
+  }
+  document.body.innerHTML += "<pre>" + xhr.responseText + "<\/pre>";
+};
+
+xhr.open("GET", "hoge.html", true);
+xhr.send("");  
+```
